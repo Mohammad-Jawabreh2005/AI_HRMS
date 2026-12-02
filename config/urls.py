@@ -29,7 +29,7 @@ urlpatterns: list[URLPattern | URLResolver] = [
     path("admin/", admin.site.urls),
 
     # API endpoints
-    path("api/", include("core.api.urls")),
+    path("api/", include("core.urls")),
 
     # OpenAPI schema
     path(

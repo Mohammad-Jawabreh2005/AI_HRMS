@@ -45,12 +45,18 @@ class ResumeSerializer(serializers.ModelSerializer[Resume]):
             )
 
         # 2. Validate file size
-        if value.size == 0:
+        size = value.size
+        if size is None:
+            raise serializers.ValidationError(
+                "Unable to determine the uploaded file size."
+            )
+
+        if size == 0:
             raise serializers.ValidationError(
                 "The uploaded file cannot be empty."
             )
 
-        if value.size > MAX_FILE_SIZE:
+        if size > MAX_FILE_SIZE:
             raise serializers.ValidationError(
                 "File size must not exceed 10 MB."
             )
